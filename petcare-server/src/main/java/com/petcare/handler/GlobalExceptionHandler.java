@@ -1,4 +1,5 @@
 package com.petcare.handler;
+import com.petcare.errorcode.ErrorCode;
 import com.petcare.exception.BizException;
 import com.petcare.result.Result;
 import lombok.extern.slf4j.Slf4j;
@@ -28,12 +29,12 @@ public class GlobalExceptionHandler {
                 .map(f -> f.getField() + ": " + f.getDefaultMessage())
                 .collect(Collectors.joining("; "));
         log.warn("参数校验失败: {}", msg);
-        return Result.fail(400, msg);
+        return Result.fail(ErrorCode.BAD_REQUEST.getCode(), msg);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
     public Result<Void> handleNotFound(NoResourceFoundException e) {
-        return Result.fail(404, "资源不存在");
+        return Result.fail(ErrorCode.NOT_FOUND.getCode(), "资源不存在");
     }
 
 }

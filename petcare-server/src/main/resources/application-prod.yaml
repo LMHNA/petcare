@@ -1,0 +1,11 @@
+petcare:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: ${DB_HOST}
+    port: ${DB_PORT:3306}
+    database: ${DB_NAME:petcare}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  hikari:
+    maximum-pool-size: 20
+    minimum-idle: 5

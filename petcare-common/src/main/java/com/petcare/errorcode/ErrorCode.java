@@ -15,6 +15,7 @@ public enum ErrorCode {
     BAD_REQUEST(400, "参数错误/业务校验失败"),
     UNAUTHORIZED(401, "未登录或 token 失效"),
     FORBIDDEN(403, "无权访问"),
+    NOT_FOUND(404, "资源不存在"),
     CONFLICT(409, "资源冲突（如档期已被占）"),
     TOO_MANY_REQUESTS(429, "请求过于频繁（限流）"),
 

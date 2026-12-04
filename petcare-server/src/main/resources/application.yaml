@@ -1,6 +1,24 @@
+server:
+  port: 8080
 spring:
   application:
     name: petcare
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://${petcare.datasource.host}:${petcare.datasource.port}/${petcare.datasource.database}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${petcare.datasource.username}
+    password: ${petcare.datasource.password}
+    driver-class-name: ${petcare.datasource.driver-class-name}
+    hikari:
+      maximum-pool-size: ${petcare.hikari.maximum-pool-size}
+      minimum-idle: ${petcare.hikari.minimum-idle}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    encoding: UTF-8
+    baseline-on-migrate: true
+    baseline-version: 0
 logging:
   pattern:
     console: "%d{HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{36} - %msg%n"
