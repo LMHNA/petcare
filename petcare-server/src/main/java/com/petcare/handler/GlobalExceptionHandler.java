@@ -1,4 +1,5 @@
 package com.petcare.handler;
+
 import com.petcare.errorcode.ErrorCode;
 import com.petcare.exception.BizException;
 import com.petcare.result.Result;
@@ -14,15 +15,11 @@ import java.util.stream.Collectors;
 @Slf4j
 public class GlobalExceptionHandler {
     @ExceptionHandler(BizException.class)
-    public Result<Void> exceptionHandler(BizException e){
+    public Result<Void> exceptionHandler(BizException e) {
         log.warn("业务异常 code={}, msg={}", e.getCode(), e.getMsg());
         return Result.fail(e);
     }
-    @ExceptionHandler(Exception.class)
-    public Result<Void> handleException(Exception e) {
-        log.error("系统异常", e);   // 堆栈只进日志，不进响应体
-        return Result.fail(500, "系统繁忙，请稍后重试");
-    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public Result<Void> handleValid(MethodArgumentNotValidException e) {
         String msg = e.getBindingResult().getFieldErrors().stream()
@@ -37,4 +34,9 @@ public class GlobalExceptionHandler {
         return Result.fail(ErrorCode.NOT_FOUND.getCode(), "资源不存在");
     }
 
+    @ExceptionHandler(Exception.class)
+    public Result<Void> handleException(Exception e) {
+        log.error("系统异常", e);   // 堆栈只进日志，不进响应体
+        return Result.fail(500, "系统繁忙，请稍后重试");
+    }
 }
