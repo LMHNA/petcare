@@ -15,4 +15,5 @@ import jakarta.validation.Valid;
  */
 public interface ITUserService extends IService<TUser> {
 
+    TUser findOrCreate(String openid);
 }

@@ -35,6 +35,14 @@ petcare:
     admin-ttl: 604800000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+
+    # 设置jwt签名加密时使用的秘钥
     user-secret-key: petcare-user-jwt-secret-key-change-me-in-production-0123456789
+    # 设置jwt过期时间
     user-ttl: 604800000
-    user-token-name: authentication
+    # 设置前端传递过来的令牌名称
+    user-token-name: token
+  wx:
+    appid: ${WX_MINI_APPID:}
+    secret: ${WX_MINI_SECRET:}
+    mock-openid: ${WX_MOCK_OPENID:}

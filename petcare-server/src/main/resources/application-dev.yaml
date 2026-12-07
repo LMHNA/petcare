@@ -13,3 +13,7 @@ petcare:
     host: 127.0.0.1
     port: 6379
     database: 0
+  wx:
+    appid: wx07bc86885e8f918d
+    secret: 0c68ba427452260f8b7557f0345ad8df
+    mock-openid: mock-openid-001
